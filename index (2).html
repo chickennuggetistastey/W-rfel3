@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Word-Würfel</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#222;
+    perspective:1000px;
+}
+
+.cube{
+    width:300px;
+    height:300px;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:spin 12s linear infinite;
+}
+
+.face{
+    position:absolute;
+    width:300px;
+    height:300px;
+}
+
+.front  { transform:translateZ(150px); }
+.back   { transform:rotateY(180deg) translateZ(150px); }
+.right  { transform:rotateY(90deg) translateZ(150px); }
+.left   { transform:rotateY(-90deg) translateZ(150px); }
+.top    { transform:rotateX(90deg) translateZ(150px); }
+.bottom { transform:rotateX(-90deg) translateZ(150px); }
+
+@keyframes spin{
+    from { transform:rotateX(0deg) rotateY(0deg); }
+    to   { transform:rotateX(360deg) rotateY(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cube">
+    <img src="W├╝rfel-images-0.jpg" class="face front">
+    <img src="W├╝rfel-images-1.jpg" class="face back">
+    <img src="W├╝rfel-images-2.jpg" class="face left">
+    <img src="W├╝rfel-images-3.jpg" class="face right">
+    <img src="W├╝rfel-images-4.jpg" class="face top">
+    <img src="W├╝rfel-images-5.jpg" class="face bottom">
+</div>
+
+</body>
+</html>
